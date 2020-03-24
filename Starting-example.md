@@ -26,7 +26,7 @@ This is the starting map:
 
 ## Setup
 
-First you will need [Python3](https://www.python.org) and a terminal<sup>[1](#myfootnote1)</sup>.
+First you will need [Python3](https://www.python.org) and a terminal<sup>[1](#terminal)</sup>.
 
 Now you can use commands in the terminal. Lets start by downloading the Karel package:
 
@@ -225,6 +225,12 @@ For an extra level of fun, you can solve them in Karel's own language!
 
 - [[TODO ADD LINK TO KAREL LANGUAGE DESCRIPTION]]
 
+# Credits
+
+The example is adapted from a paper<sup>[3](#link)</sup> on cooperative education in CS1.
+It is inspiring a quite easy to read.
+
+
 ---
 
 <a name="terminal">1</a>: If you don't use terminal, good tutorial can be easily found online, for example at
@@ -232,3 +238,5 @@ For an extra level of fun, you can solve them in Karel's own language!
 
 <a name="clone">2</a>: For later tutorials it would be best to clone this project and use the maps
 and programs provided here. :wink:
+
+<a name="link">3</a>: https://dl.acm.org/doi/abs/10.1145/2492686
