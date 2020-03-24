@@ -134,7 +134,7 @@ message("Found it!", paused=True)
 
 Running the script now should finally get Karel to the treasure.
 
-![foud_it](/Users/xsebek/GitHub/karel.wiki/images/foud_it.gif)
+![found_it](images/foud_it.gif)
 
 
 
