@@ -22,6 +22,8 @@ This is the starting map:
 * [Takeaway](#takeaway)
 * [Go and write some code](#go-and-write-some-code)
 
+
+
 ## Setup
 
 First you will need [Python3](https://www.python.org) and a terminal<sup>[1](#myfootnote1)</sup>.
@@ -39,6 +41,8 @@ cd ~/Desktop     # go to a directory you can find
 nano window.txt  # save the above map to a text file, use your favorite text editor
 ```
 
+
+
 ## Program
 
 Create a Python text file (`treasure.py`) and at the top of it load Karel:
@@ -51,10 +55,12 @@ You can save the file and run it with Python from command line:
 
 ```bash
 python treasure.py                # open an empty infinite map
-python treasure.py -m window.txt  # open the map from text file if you are in the same directory
+python treasure.py -m window.txt  # open the map from file if you are in the same directory
 ```
 
-[[TODO include gif run nothing]]
+![example1](images/example1.gif)
+
+
 
 ### Small step for Karel
 
@@ -78,7 +84,9 @@ while not front_is_blocked():
 We use another function called `front_is_blocked` and Python `while` loop and logical `not`.
 What they do should be self-explanatory, but lets run the script again, to make it obvious:
 
-[[TODO INSERT GIF KAREL TO WALL]]
+![while_not_blocked](images/while_not_blocked.gif)
+
+
 
 ### Huge leap for Machines
 
@@ -99,7 +107,9 @@ while not front_is_treasure():
 Now if the treasure was in the wall in front of Karel, he would have found it!
 Sadly there are corners in a room and Karel got stuck there:
 
-[[TODO INSERT IMAGE OF STUCK KAREL IN A CORNER]]
+![corner_stuck](images/corner_stuck.gif)
+
+
 
 ### Look before you leap
 
@@ -119,12 +129,14 @@ while not front_is_treasure():
     move()
     turn_right()
 
-message("Found it!", pause=True)
+message("Found it!", paused=True)
 ```
 
 Running the script now should finally get Karel to the treasure.
 
-[[TODO INSERT GIF KAREL MESSAGE]]
+![foud_it](/Users/xsebek/GitHub/karel.wiki/images/foud_it.gif)
+
+
 
 ### Find every possible treasure
 
@@ -134,7 +146,6 @@ The problem is he is too fast! There might have been a treasure and he would hav
 This is called... wait for it... a **corner case**! Turns out there are at least *3* problems with the code.
 Take a moment to think about them and then click the solution:
 
-<div style="color: red">
 <details>
   <summary>Solution</summary>
 
@@ -142,7 +153,7 @@ Take a moment to think about them and then click the solution:
 2. When Karel starts next to a wall or even treasure, he can go a full loop if he looks the other way.
 3. If the room is only one tile, Karel will crash into a wall and die.
 
-You can check out these maps named 0*_window.km in the
+You can check out these maps named `0*_window.km` in the
 [world](https://github.com/xsebek/karel/tree/master/world) directory. 
 
 We should really do something about the third problem!
@@ -161,15 +172,14 @@ while not front_is_treasure():
         move()
     turn_right()
 
-message("Found it!", pause=True)
+message("Found it!", paused=True)
 ```
 
 Hah! Turns out we only needed to add an `else` case.
 This solves both the first and the third problem.
-The second one is left as an exercise to the reader. 😝
+The second one is _left as an exercise to the reader_. 😝
 
 </details>
-</div>
 
 ## Takeaway
 
@@ -199,7 +209,7 @@ def go_around_until(stop_condition):
 if __name__ == "__main__":
     go_to_wall()
     go_around_until(front_is_treasure)
-    message("Found it!", pause=True)
+    message("Found it!", paused=True)
 ```
 
 This is pretty magical. Do no think too hard about how
